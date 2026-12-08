@@ -35,6 +35,12 @@ PROMPT_GREEN='\[\033[0;32m'
 PROMPT_CLEAR_COLOR='\[\033[0m\]'
 PS1="${PROMPT_BLUE}{ \u@\h}${PROMPT_PURPLE}[ \\w]${PROMPT_GREEN}( \$(git_branch_for_prompt))\\n\\$ ${PROMPT_CLEAR_COLOR}"
 
+# Ubuntu-specific prompt
+if [ -n "$DISTROBOX_ENTER_PATH" ] || [ -f /run/.containerenv ]; then
+    PS1="${PROMPT_BLUE}{ \u@ubuntu}${PROMPT_PURPLE}[ \\w]${PROMPT_GREEN}( \$(git_branch_for_prompt))\\n\\$ ${PROMPT_CLEAR_COLOR}"
+    alias cat="batcat --theme=gruvbox-dark"
+fi
+
 # yazi
 function y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -76,6 +82,12 @@ function pa() {
     else
         pyenv activate
     fi
+}
+
+# preview .md files
+function md() {
+    pandoc $1 > /tmp/$1.html
+    xdg-open /tmp/$1.html
 }
 
 # run ssh-agent

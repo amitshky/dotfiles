@@ -89,6 +89,7 @@ sudo pacman -S --needed \
     ntfs-3g \
     okular \
     openssh \
+    pandoc-cli \
     pass \
     pavucontrol \
     picom \
